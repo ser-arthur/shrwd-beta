@@ -5,7 +5,7 @@
 
 ---
 
-A web portal for distributing beta builds of the SHRWD React Native app, handling iOS and Android dev builds alongside over-the-air release notes.
+A web portal for distributing beta builds of the SHRWD React Native app, handling Android builds alongside over-the-air release notes.
 
 ## Live demo and access
 

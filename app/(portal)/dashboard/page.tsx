@@ -1,12 +1,10 @@
 "use client";
 
-import {useState} from "react";
-import {Smartphone, LogOut, ArrowRight, Wrench} from "lucide-react";
+import {LogOut, ArrowRight, Wrench} from "lucide-react";
 import {useRouter} from "next/navigation";
 import Link from "next/link";
 
 export default function DashboardPage() {
-    const [platform, setPlatform] = useState<"ios" | "android">("ios");
     const router = useRouter();
 
     const handleSignOut = async () => {
@@ -50,65 +48,27 @@ export default function DashboardPage() {
                         Install the App
                     </h1>
                     <p className="text-shrwd-subtext text-sm sm:text-base leading-relaxed max-w-md mx-auto">
-                        There is nothing to download right now.
+                        Shrwd is on Android only for now.
                     </p>
                 </div>
 
-                {/* Platform Toggle */}
-                <div className="bg-shrwd-card p-1 rounded-xl border border-shrwd-border flex w-full max-w-sm mb-8">
-                    <button onClick={() => setPlatform("ios")}
-                            className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all flex justify-center items-center gap-2 ${platform === "ios" ? "bg-shrwd-border text-white shadow-sm" : "text-shrwd-subtext hover:text-white"}`}>
-                        <Smartphone className="w-4 h-4"/>
-                        iOS (Apple)
-                    </button>
-                    <button onClick={() => setPlatform("android")}
-                            className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all flex justify-center items-center gap-2 ${platform === "android" ? "bg-shrwd-border text-white shadow-sm" : "text-shrwd-subtext hover:text-white"}`}>
-                        <Smartphone className="w-4 h-4"/>
-                        Android
-                    </button>
-                </div>
-
-                {/* Instructions */}
+                {/* Status */}
                 <div className="w-full bg-shrwd-card border border-shrwd-border rounded-2xl p-6 sm:p-8 shadow-xl">
 
-                    {/* iOS INSTRUCTIONS */}
-                    {platform === "ios" && (
-                        <div className="flex flex-col animate-fade-in-up items-center text-center py-8"
-                             style={{animationDuration: '0.4s'}}>
-                            <div
-                                className="w-16 h-16 rounded-full bg-shrwd-border flex items-center justify-center mb-6">
-                                <Smartphone className="w-8 h-8 text-shrwd-subtext"/>
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-3">iOS Build in Progress</h3>
-                            <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed mb-8">
-                                The iOS version of SHRWD is currently undergoing native architecture refinements.
-                                Distribution to Apple devices will be unlocked in a future testing phase.
-                            </p>
-                            <div
-                                className="inline-flex items-center gap-2 bg-white/5 border border-shrwd-border rounded-lg px-4 py-2 text-xs font-bold tracking-widest text-shrwd-muted uppercase">
-                                <div className="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></div>
-                                Status: In Development
-                            </div>
+                    <div className="flex flex-col animate-fade-in-up items-center text-center py-8"
+                         style={{animationDuration: '0.4s'}}>
+                        <div
+                            className="w-16 h-16 rounded-full bg-shrwd-border flex items-center justify-center mb-6">
+                            <Wrench className="w-8 h-8 text-shrwd-subtext"/>
                         </div>
-                    )}
-
-                    {/* ANDROID */}
-                    {platform === "android" && (
-                        <div className="flex flex-col animate-fade-in-up items-center text-center py-8"
-                             style={{animationDuration: '0.4s'}}>
-                            <div
-                                className="w-16 h-16 rounded-full bg-shrwd-border flex items-center justify-center mb-6">
-                                <Wrench className="w-8 h-8 text-shrwd-subtext"/>
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-3">Next version on its way</h3>
-                            <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed">
-                                You&apos;ll be able to download it here when it&apos;s ready.
-                            </p>
-                            <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed mt-4">
-                                Already have Shrwd? Please don&apos;t uninstall it or restore a backup for now.
-                            </p>
-                        </div>
-                    )}
+                        <h3 className="text-xl font-semibold text-white mb-3">Next version on its way</h3>
+                        <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed">
+                            You&apos;ll be able to download it here when it&apos;s ready.
+                        </p>
+                        <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed mt-4">
+                            Already have Shrwd? Please don&apos;t uninstall it or restore a backup for now.
+                        </p>
+                    </div>
                 </div>
             </main>
         </div>
