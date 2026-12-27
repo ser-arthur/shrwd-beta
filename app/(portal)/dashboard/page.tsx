@@ -50,7 +50,7 @@ export default function DashboardPage() {
                         Install the App
                     </h1>
                     <p className="text-shrwd-subtext text-sm sm:text-base leading-relaxed max-w-md mx-auto">
-                        There is nothing to download right now. Select your operating system to see why.
+                        There is nothing to download right now.
                     </p>
                 </div>
 
@@ -102,12 +102,10 @@ export default function DashboardPage() {
                             </div>
                             <h3 className="text-xl font-semibold text-white mb-3">Next version on its way</h3>
                             <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed">
-                                Beta 2 has been withdrawn because some of its monthly totals are wrong. The next
-                                version will be here when it&apos;s ready.
+                                You&apos;ll be able to download it here when it&apos;s ready.
                             </p>
                             <p className="text-shrwd-subtext text-sm max-w-sm leading-relaxed mt-4">
-                                Already have it? Please don&apos;t uninstall it or restore a backup in it, as either
-                                could lose your data.
+                                Already have Shrwd? Please don&apos;t uninstall it or restore a backup for now.
                             </p>
                         </div>
                     )}

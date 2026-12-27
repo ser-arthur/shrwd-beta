@@ -14,7 +14,7 @@ A web portal for distributing beta builds of the SHRWD React Native app, handlin
 
 Guest access opens the dashboard and release history. The alpha tier is issued to the testing group.
 
-No build is available now. Beta 2 was withdrawn in December 2026 because of wrong monthly totals.
+No build is available now.
 
 ## Technical architecture
 
