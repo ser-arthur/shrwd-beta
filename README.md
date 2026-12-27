@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/readme-logo-dark.png">
-    <img src="public/readme-logo-light.png" alt="shrwd" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="public/readme-logo-dark.svg">
+    <img src="public/readme-logo-light.svg" alt="shrwd" width="260">
   </picture>
   <p><strong>The home of the Shrwd beta</strong></p>
 </div>
