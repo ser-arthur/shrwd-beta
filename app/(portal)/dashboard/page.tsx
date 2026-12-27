@@ -52,7 +52,7 @@ export default function DashboardPage() {
                     </p>
                 </div>
 
-                {/* Status */}
+                {/* status */}
                 <div className="w-full bg-shrwd-card border border-shrwd-border rounded-2xl p-6 sm:p-8 shadow-xl">
 
                     <div className="flex flex-col animate-fade-in-up items-center text-center py-8"
