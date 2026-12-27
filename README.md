@@ -5,16 +5,16 @@
 
 ---
 
-A web portal for distributing beta builds of the SHRWD React Native app, handling iOS and Android dev builds alongside over-the-air release notes.
+A web portal for distributing beta builds of the SHRWD React Native app, handling Android builds alongside over-the-air release notes.
 
 ## Live demo and access
 
 * **Live site:** https://shrwd-beta.vercel.app
 * **Guest access key:** `GUEST-2026`
 
-Guest access opens the dashboard and release history. The alpha tier adds the QR install flow and in-portal feedback, and is issued to the testing group.
+Guest access opens the dashboard and release history. The alpha tier is issued to the testing group.
 
-The Android build is published as a GitHub release on this repository, so it can be downloaded without a portal session. Binaries live there rather than on Vercel to stay clear of serverless payload limits.
+No build is available right now.
 
 ## Technical architecture
 
@@ -23,7 +23,7 @@ This repository contains the web distribution layer. The native mobile applicati
 **Core stack**
 * Framework: Next.js (App Router)
 * Styling: Tailwind CSS v4
-* Hosting: Vercel, with release binaries on GitHub Releases
+* Hosting: Vercel
 
 **Access control**
 * Edge middleware gates every route except the sign-in page, so access is checked before server rendering.
