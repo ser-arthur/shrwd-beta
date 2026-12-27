@@ -9,7 +9,7 @@ import { readSession } from './lib/session';
   protected by default rather than needing to be remembered.
 */
 
-const PUBLIC_PATHS = new Set(['/']);
+const PUBLIC_PATHS = new Set(['/', '/join']);
 
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, AlertCircle } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function BetaPortalLogin() {
@@ -94,6 +95,11 @@ export default function BetaPortalLogin() {
               </button>
             </form>
           </div>
+
+          <p className="mt-6 text-center text-sm text-shrwd-subtext">
+            No key?{" "}
+            <Link href="/join" className="text-shrwd-text underline underline-offset-2">Request beta access</Link>
+          </p>
         </div>
       </main>
   );
