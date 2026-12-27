@@ -36,22 +36,41 @@ export function readRequest(form: FormData): { values: BetaRequest; errors: Erro
     return { values, errors };
 }
 
+const escapeHtml = (text: string) =>
+    text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+function emailHtml(rows: [string, string][], footer: string): string {
+    const fields = rows.map(([label, value]) => `
+      <p style="margin:0 0 4px;font-size:13px;color:#6b7280">${label}</p>
+      <p style="margin:0 0 20px;font-size:16px;line-height:1.5;color:#111111;white-space:pre-line;overflow-wrap:anywhere">${escapeHtml(value)}</p>`);
+
+    return `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px 12px;background:#f4f4f5;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+    <div style="max-width:480px;margin:0 auto;padding:32px;background:#ffffff;border-radius:16px">
+      <p style="margin:0 0 24px;font-size:20px;font-weight:600;color:#111111">shrwd<span style="color:#50C878">.</span></p>
+      <h1 style="margin:0 0 24px;font-size:22px;color:#111111">New beta request</h1>${fields.join("")}
+      <p style="margin:4px 0 0;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.5;color:#6b7280">${footer}</p>
+    </div>
+  </body>
+</html>`;
+}
+
 export function requestEmail(request: BetaRequest, owner: Owner, today: Date) {
     const deleteBy = new Date(today);
     deleteBy.setUTCMonth(deleteBy.getUTCMonth() + KEEP_MONTHS);
+    const date = deleteBy.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+    const rows: [string, string][] = [["Name", request.name], ["Email", request.email]];
+    if (request.reason) rows.push(["What they'd use it for", request.reason]);
+    const footer = `Reply to answer them. Delete by ${date}.`;
 
     return {
         from: "Shrwd beta <onboarding@resend.dev>",
         to: owner.email,
         reply_to: request.email,
-        subject: `Shrwd beta request: ${request.name}`,
-        text: [
-            `Name: ${request.name}`,
-            `Email: ${request.email}`,
-            `Why: ${request.reason || "(left empty)"}`,
-            "",
-            "Reply to this email to answer them.",
-            `Delete it by ${deleteBy.toISOString().slice(0, 10)}, or when the beta ends if that is sooner.`,
-        ].join("\n"),
+        subject: `Beta request: ${request.name}`,
+        text: [...rows.map(([label, value]) => `${label}\n${value}`), footer].join("\n\n"),
+        html: emailHtml(rows, footer),
     };
 }
