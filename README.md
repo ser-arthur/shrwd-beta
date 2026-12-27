@@ -1,47 +1,45 @@
 <div align="center">
   <img src="public/readme-banner.png" alt="shrwd" width="480">
-  <p><strong>Beta Distribution Portal</strong></p>
+  <p><strong>The home of the Shrwd beta</strong></p>
 </div>
 
 ---
 
-A web portal for distributing beta builds of the SHRWD React Native app, handling Android builds alongside over-the-air release notes.
+Shrwd is a budgeting app that works by importing your bank statements. It's in private beta, on Android only for now.
 
-## Live demo and access
+This is the beta site, where people ask to join and testers get the app.
 
-* **Live site:** https://shrwd-beta.vercel.app
-* **Guest access key:** `GUEST-2026`
+**[Request beta access](https://shrwd-beta.vercel.app/join)**
 
-Guest access opens the dashboard and release history. The alpha tier is issued to the testing group.
+## Pages
 
-No build is available right now.
+| Page | For |
+| :--- | :--- |
+| `/join` | anyone who wants to join the beta |
+| `/` | testers signing in with a key |
+| `/dashboard` | installing the app |
+| `/releases` | what changed in each version |
 
-## Technical architecture
+## Run it locally
 
-This repository contains the web distribution layer. The native mobile application lives in a separate repository.
+```bash
+npm install
+npm run dev
+```
 
-**Core stack**
-* Framework: Next.js (App Router)
-* Styling: Tailwind CSS v4
-* Hosting: Vercel
+Add these to `.env.local`:
 
-**Access**
-* Every page needs a key except sign-in and beta requests.
+| Setting | What it does |
+| :--- | :--- |
+| `SESSION_SECRET` | signs sessions |
+| `ALPHA_PASSCODE` | tester key |
+| `GUEST_PASSCODE` | guest key |
+| `BETA_OWNER_EMAIL` | where beta requests go |
+| `RESEND_API_KEY` | sends beta requests |
+| `FEEDBACK_WEBHOOK_URL` | where feedback goes |
 
-## Beta requests
+Run `npm run lint` and `npm test` before pushing.
 
-Anyone can ask to join at `/join`. Requests open once these are set:
+## Built with
 
-* `BETA_OWNER_EMAIL`: where requests go
-* `RESEND_API_KEY`: sends the email
-
-## About the mobile app
-
-SHRWD is a locally-first personal finance and budgeting application.
-
-* Built with React Native and Expo.
-* State management with Zustand.
-* Local storage on SQLite, for offline-first performance.
-
----
-*Designed and engineered for the SHRWD beta testing group.*
+Next.js, TypeScript and Tailwind CSS.
