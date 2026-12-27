@@ -24,7 +24,7 @@ export default function JoinForm({ intro, details }: { intro: ReactNode; details
     /* take keyboard and screen reader users to what changed */
     useEffect(() => {
         if (state.sent) thanks.current?.focus();
-        else form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"], [role="alert"]')?.focus();
+        else form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [role="alert"]')?.focus();
     }, [state]);
 
     if (state.sent) {
@@ -48,7 +48,7 @@ export default function JoinForm({ intro, details }: { intro: ReactNode; details
         <>
             {intro}
             <div className={CARD}>
-                <form ref={form} action={submit} noValidate className="group flex flex-col gap-6 scheme-dark">
+                <form ref={form} action={submit} noValidate className="flex flex-col gap-6 scheme-dark">
                     <div className="flex flex-col gap-2">
                         <label htmlFor="name" className={LABEL}>First name</label>
                         <input id="name" name="name" autoComplete="given-name" maxLength={60} defaultValue={values?.name}
@@ -64,25 +64,6 @@ export default function JoinForm({ intro, details }: { intro: ReactNode; details
                         <p id="email-hint" className={HINT}>The one you use for the Play Store.</p>
                         <FieldError id="email-error" message={errors?.email} />
                     </div>
-
-                    <fieldset className="flex flex-col gap-2" aria-describedby="phone-error">
-                        <legend className={`${LABEL} mb-2`}>Your phone</legend>
-                        <div className="grid grid-cols-2 gap-3">
-                            {([["android", "Android"], ["iphone", "iPhone"]] as const).map(([value, label]) => (
-                                <label key={value}
-                                       className="flex items-center gap-3 border border-shrwd-border-hover rounded-xl px-4 py-3 cursor-pointer transition-colors has-checked:border-[#50C878] has-focus-visible:outline-2 has-focus-visible:outline-white">
-                                    <input type="radio" name="phone" value={value} id={`phone-${value}`}
-                                           defaultChecked={values?.phone === value} data-invalid={!!errors?.phone}
-                                           className="accent-[#50C878] w-4 h-4" />
-                                    <span className="text-sm">{label}</span>
-                                </label>
-                            ))}
-                        </div>
-                        <p className={`${HINT} hidden group-has-[#phone-iphone:checked]:block`}>
-                            Not on iPhone yet, but you can still ask.
-                        </p>
-                        <FieldError id="phone-error" message={errors?.phone} />
-                    </fieldset>
 
                     <div className="flex flex-col gap-2">
                         <label htmlFor="reason" className={LABEL}>

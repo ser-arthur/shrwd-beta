@@ -7,8 +7,7 @@ export const KEEP_MONTHS = 3;
 
 const LIMITS = { name: 60, email: 254, reason: 500 };
 
-export type Phone = "android" | "iphone";
-export type BetaRequest = { name: string; email: string; phone: Phone; reason: string };
+export type BetaRequest = { name: string; email: string; reason: string };
 export type Errors = Partial<Record<keyof BetaRequest, string>>;
 
 export type Owner = { email: string; apiKey: string };
@@ -26,7 +25,6 @@ export function readRequest(form: FormData): { values: BetaRequest; errors: Erro
     const values: BetaRequest = {
         name: text("name").replace(/\s+/g, " "),
         email: text("email"),
-        phone: text("phone") as Phone,
         reason: text("reason"),
     };
 
@@ -37,7 +35,6 @@ export function readRequest(form: FormData): { values: BetaRequest; errors: Erro
     if (values.email.length > LIMITS.email || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]+$/.test(values.email)) {
         errors.email = "Enter an email address, such as ama@gmail.com.";
     }
-    if (values.phone !== "android" && values.phone !== "iphone") errors.phone = "Choose your phone.";
     if (values.reason.length > LIMITS.reason) errors.reason = `Keep this under ${LIMITS.reason} characters.`;
 
     return { values, errors };
@@ -57,7 +54,6 @@ export function requestEmail(request: BetaRequest, owner: Owner, today: Date) {
         text: [
             `Name: ${request.name}`,
             `Email: ${request.email}`,
-            `Phone: ${request.phone === "android" ? "Android" : "iPhone"}`,
             `Why: ${request.reason || "(left empty)"}`,
             "",
             "Reply to this email to answer them.",

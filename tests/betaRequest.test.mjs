@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { betaOwner, readRequest, requestEmail } from "../lib/betaRequest.ts";
 
-const good = { name: "Ama", email: "ama@example.com", phone: "android", reason: "Two countries" };
+const good = { name: "Ama", email: "ama@example.com", reason: "Two countries" };
 const owner = { email: "owner@example.com", apiKey: "key" };
 
 function read(changes = {}) {
@@ -17,11 +17,10 @@ test("a complete request has no errors, and the reason is optional", () => {
 });
 
 test("each bad answer is named", () => {
-    assert.deepEqual(Object.keys(readRequest(new FormData()).errors), ["name", "email", "phone"]);
+    assert.deepEqual(Object.keys(readRequest(new FormData()).errors), ["name", "email"]);
     for (const email of ["ama", "ama@", "ama@example", "a b@example.com", "a@example.com,b@example.com", "a@example.com\nBcc: b@example.com"]) {
         assert.deepEqual(Object.keys(read({ email }).errors), ["email"], email);
     }
-    assert.deepEqual(Object.keys(read({ phone: "nokia" }).errors), ["phone"]);
     assert.deepEqual(Object.keys(read({ name: "a".repeat(61) }).errors), ["name"]);
     assert.deepEqual(Object.keys(read({ reason: "a".repeat(501) }).errors), ["reason"]);
 });
@@ -30,7 +29,7 @@ test("the email goes to the owner, and a reply goes to the person", () => {
     const email = requestEmail(good, owner, new Date("2026-12-27T12:00:00Z"));
     assert.equal(email.to, owner.email);
     assert.equal(email.reply_to, good.email);
-    assert.match(email.text, /Name: Ama\nEmail: ama@example\.com\nPhone: Android\nWhy: Two countries/);
+    assert.match(email.text, /Name: Ama\nEmail: ama@example\.com\nWhy: Two countries/);
     assert.match(email.text, /2027-03-27/);
 });
 
