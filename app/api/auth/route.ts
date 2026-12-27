@@ -5,7 +5,7 @@ import { clientKey, rateLimit } from "../../../lib/rateLimit";
 
 export async function POST(request: Request) {
     try {
-        /* ten attempts a minute: enough for a typo, not enough to guess */
+        /* limit attempts */
         if (!rateLimit(clientKey(request, "auth"), 10, 60_000)) {
             return NextResponse.json(
                 { success: false, error: "Too many attempts. Try again shortly." },

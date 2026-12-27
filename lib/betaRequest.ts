@@ -1,0 +1,57 @@
+/* checks a beta request and writes the email for it */
+
+export const KEEP_MONTHS = 3;
+
+const LIMITS = { name: 60, email: 254, reason: 500 };
+
+export type BetaRequest = { name: string; email: string; reason: string };
+export type Errors = Partial<Record<keyof BetaRequest, string>>;
+
+export type Owner = { email: string; apiKey: string };
+
+/* returns null until requests are set up */
+export function betaOwner(): Owner | null {
+    const email = process.env.BETA_OWNER_EMAIL;
+    const apiKey = process.env.RESEND_API_KEY;
+    return email && apiKey ? { email, apiKey } : null;
+}
+
+export function readRequest(form: FormData): { values: BetaRequest; errors: Errors } {
+    const text = (field: string) => String(form.get(field) ?? "").trim();
+    const values: BetaRequest = {
+        name: text("name").replace(/\s+/g, " "),
+        email: text("email"),
+        reason: text("reason"),
+    };
+
+    const errors: Errors = {};
+    if (!values.name) errors.name = "Enter your first name.";
+    else if (values.name.length > LIMITS.name) errors.name = "Use a shorter name.";
+
+    if (values.email.length > LIMITS.email || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;".]+$/.test(values.email)) {
+        errors.email = "Enter an email address, such as ama@gmail.com.";
+    }
+    if (values.reason.length > LIMITS.reason) errors.reason = `Keep this under ${LIMITS.reason} characters.`;
+
+    return { values, errors };
+}
+
+export function requestEmail(request: BetaRequest, owner: Owner, today: Date) {
+    const deleteBy = new Date(today);
+    deleteBy.setUTCMonth(deleteBy.getUTCMonth() + KEEP_MONTHS);
+
+    return {
+        from: "Shrwd beta <onboarding@resend.dev>",
+        to: owner.email,
+        reply_to: request.email,
+        subject: `Shrwd beta request: ${request.name}`,
+        text: [
+            `Name: ${request.name}`,
+            `Email: ${request.email}`,
+            `Why: ${request.reason || "(left empty)"}`,
+            "",
+            "Reply to this email to answer them.",
+            `Delete it by ${deleteBy.toISOString().slice(0, 10)}, or when the beta ends if that is sooner.`,
+        ].join("\n"),
+    };
+}

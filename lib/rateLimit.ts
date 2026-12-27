@@ -1,16 +1,10 @@
-/*
-  Fixed-window rate limiting, held in the memory of a single serverless
-  instance. Counters reset on cold start and are not shared between instances,
-  so the effective limit is looser than it looks. Adequate for slowing a
-  passcode guesser or a feedback flood from one source; a shared store such as
-  Vercel KV would be the upgrade if this ever needs to be strict.
-*/
+/* simple rate limit per address */
 
 type Window = { count: number; resetAt: number };
 
 const windows = new Map<string, Window>();
 
-export function clientKey(request: Request, scope: string): string {
+export function clientKey(request: { headers: Pick<Headers, 'get'> }, scope: string): string {
     const forwarded = request.headers.get('x-forwarded-for');
     const ip = forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
     return `${scope}:${ip}`;

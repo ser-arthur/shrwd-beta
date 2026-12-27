@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, AlertCircle } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function BetaPortalLogin() {
@@ -44,12 +45,12 @@ export default function BetaPortalLogin() {
 
             <div className="mb-6 sm:mb-8 flex flex-col items-center text-center">
 
-              {/* SHRWD Logo */}
+              {/* shrwd logo */}
               <h2 className="text-3xl tracking-tighter text-shrwd-text font-logo lowercase flex items-baseline select-none mb-6">
                 shrwd<span className="text-[#50C878] ml-[1px] text-4xl leading-none">.</span>
               </h2>
 
-              {/* Subtle Divider */}
+              {/* subtle divider */}
               <div className="w-12 h-[1px] bg-shrwd-muted mb-6 opacity-70"></div>
 
               <h1 className="text-lg sm:text-xl font-semibold tracking-tight mb-2 text-white">
@@ -60,7 +61,7 @@ export default function BetaPortalLogin() {
               </p>
             </div>
 
-            {/* Authentication Form */}
+            {/* authentication form */}
             <form onSubmit={handleAuthenticate} className="w-full flex flex-col gap-5 sm:gap-6">
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-medium text-shrwd-subtext uppercase tracking-wider">
@@ -94,6 +95,11 @@ export default function BetaPortalLogin() {
               </button>
             </form>
           </div>
+
+          <p className="mt-6 text-center text-sm text-shrwd-subtext">
+            No key?{" "}
+            <Link href="/join" className="text-shrwd-text underline underline-offset-2">Request beta access</Link>
+          </p>
         </div>
       </main>
   );

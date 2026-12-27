@@ -5,8 +5,7 @@ import { clientKey, rateLimit } from "../../../lib/rateLimit";
 
 const MAX_MESSAGE = 2000;
 
-/* Requires a session, caps the payload and rate limits per address, since this
-   forwards to a webhook. */
+/* sends feedback from signed-in users */
 export async function POST(request: Request) {
     try {
         const cookieStore = await cookies();
@@ -38,7 +37,7 @@ export async function POST(request: Request) {
             );
         }
 
-        /* strip backticks and @ so a report cannot break Discord formatting or ping the channel */
+        /* keep user text from changing the message format */
         const clean = (value: unknown, limit: number) =>
             String(value ?? "unknown").replace(/[`@]/g, "").slice(0, limit);
 

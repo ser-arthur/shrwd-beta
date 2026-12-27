@@ -29,7 +29,6 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className={`${audiowide.variable} ${museoModerno.variable}`}>
-        {/* 2. Force Poppins directly onto the body */}
         <body className={`${poppins.className} bg-shrwd-bg text-shrwd-text antialiased selection:bg-white selection:text-black`}>
         {children}
         </body>

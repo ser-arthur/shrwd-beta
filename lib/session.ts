@@ -1,13 +1,4 @@
-/*
-  Signed session cookies.
-
-  The cookie value is `role.signature`, where the signature is an HMAC of the
-  role under SESSION_SECRET. Verifying it on each request means the access
-  level can be trusted server-side rather than taken on faith from the client.
-
-  Web Crypto rather than node:crypto, because the middleware runs on the edge
-  runtime where the node module is unavailable.
-*/
+/* signed session cookies */
 
 const enc = new TextEncoder();
 
@@ -29,7 +20,7 @@ async function hmacKey(secret: string): Promise<CryptoKey> {
     );
 }
 
-/* no early return, so the time taken does not reveal how much of the value matched */
+/* constant-time comparison */
 export function safeEqual(a: string, b: string): boolean {
     if (a.length !== b.length) return false;
     let diff = 0;
@@ -43,11 +34,7 @@ export async function signSession(role: Role, secret: string): Promise<string> {
     return `${role}.${base64url(signature)}`;
 }
 
-/*
-  Returns the role only when the signature verifies, and null for anything
-  else. A missing SESSION_SECRET also returns null: failing closed means a
-  misconfigured deploy locks the portal rather than opening it.
-*/
+/* returns the role, or null if the session is not valid */
 export async function readSession(
     token: string | undefined,
     secret: string | undefined,

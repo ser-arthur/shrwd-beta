@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 export async function POST() {
     const cookieStore = await cookies();
 
-    // Destroy the cookie by setting it to empty and expiring it immediately
+    // expire the session cookie
     cookieStore.set("shrwd_beta_access", "", {
         maxAge: 0,
         path: "/",
