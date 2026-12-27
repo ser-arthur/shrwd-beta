@@ -35,9 +35,8 @@ This repository contains the web distribution layer. The native mobile applicati
 
 `/join` is a public page where anyone can ask to join. Each request is emailed to the owner through [Resend](https://resend.com), and a reply goes straight to the person who asked. Nothing is stored on the site.
 
-The page says requests aren't open until all three settings are there:
+The page says requests aren't open until both settings are there:
 
-* `BETA_OWNER_NAME`: the name in the privacy note.
 * `BETA_OWNER_EMAIL`: where requests go, also shown on the page. It must be the email of the Resend account.
 * `RESEND_API_KEY`: a key that can only send.
 

@@ -1,12 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import JoinForm from "./JoinForm";
 import { betaOwner, KEEP_MONTHS } from "../../lib/betaRequest";
 
 export const metadata: Metadata = {
     title: "Request beta access | Shrwd",
-    description: "Shrwd is a budgeting app that reads your bank statements. Ask to join the private beta on Android.",
+    description: "Shrwd is a budgeting app that works by importing your bank statements.",
 };
+
+function Intro() {
+    return (
+        <div className="text-center mb-10 px-2">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">Request beta access</h1>
+            <p className="text-shrwd-subtext leading-relaxed">
+                Shrwd is a budgeting app that works by importing your bank statements.
+            </p>
+            <p className="text-shrwd-subtext leading-relaxed mt-4">
+                It&apos;s in private beta, on Android only for now. Invites go out in small groups when the next version is
+                ready.
+            </p>
+        </div>
+    );
+}
+
+function Details({ email }: { email: string }) {
+    return (
+        <>
+            <details className="group mt-6 text-sm text-shrwd-subtext">
+                <summary className="flex items-center justify-center gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-shrwd-text transition-colors">
+                    What happens to your details?
+                    <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="mt-3 px-2 text-center leading-relaxed">
+                    They go to the Shrwd team and are only used to run this beta. By sending them, you agree to that.
+                    They&apos;re deleted after {KEEP_MONTHS} months, or when the beta ends. To remove them sooner, email{" "}
+                    <a href={`mailto:${email}`} className="text-shrwd-text underline underline-offset-2 wrap-anywhere">{email}</a>.
+                </p>
+            </details>
+            <SignIn />
+        </>
+    );
+}
+
+function SignIn() {
+    return (
+        <p className="mt-10 text-center text-sm text-shrwd-subtext">
+            Already have a key?{" "}
+            <Link href="/" className="text-shrwd-text underline underline-offset-2">Sign in</Link>
+        </p>
+    );
+}
 
 export default function JoinPage() {
     const owner = betaOwner();
@@ -18,51 +62,13 @@ export default function JoinPage() {
                     shrwd<span className="text-[#50C878] ml-[1px] text-4xl leading-none">.</span>
                 </p>
 
-                <div className="text-center mb-10 px-2">
-                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">Request beta access</h1>
-                    <p className="text-shrwd-subtext leading-relaxed">
-                        Shrwd is a budgeting app that works from the statements your bank already gives you, so there&apos;s no
-                        bank login to hand over.
-                    </p>
-                    <p className="text-shrwd-subtext leading-relaxed mt-4">
-                        It&apos;s in private beta, on Android only for now. Invites go out in small groups when the next
-                        version is ready.
-                    </p>
-                </div>
-
-                <div className="bg-shrwd-card border border-shrwd-border rounded-2xl p-6 sm:p-8">
-                    {owner ? <JoinForm /> : (
-                        <p className="text-center text-shrwd-subtext text-sm leading-relaxed">
-                            Requests aren&apos;t open yet. Please check back soon.
-                        </p>
-                    )}
-                </div>
-
-                {owner && (
-                    <section className="mt-8 px-2 text-xs text-shrwd-subtext leading-relaxed flex flex-col gap-3">
-                        <h2 className="text-sm font-medium text-shrwd-text">What happens to your details</h2>
-                        <p>
-                            They go to {owner.name}, who makes Shrwd, and are used only to run this beta. By sending them you
-                            agree to that. They&apos;re deleted after {KEEP_MONTHS} months, or when the beta ends if that&apos;s sooner.
-                        </p>
-                        <p>
-                            Vercel runs this page and Resend delivers the request by email, so both handle your details and
-                            may do so in the US.
-                        </p>
-                        <p>
-                            To see, correct or delete them, or to change your mind, email{" "}
-                            <a href={`mailto:${owner.email}`} className="text-shrwd-text underline underline-offset-2 break-all">{owner.email}</a>.
-                            You can also complain to the{" "}
-                            <a href="https://ico.org.uk/make-a-complaint/" className="text-shrwd-text underline underline-offset-2">ICO</a>,
-                            the UK&apos;s data protection regulator.
-                        </p>
-                    </section>
+                {owner ? <JoinForm intro={<Intro />} details={<Details email={owner.email} />} /> : (
+                    <>
+                        <Intro />
+                        <p className="text-center text-shrwd-text">Requests aren&apos;t open yet. Please check back soon.</p>
+                        <SignIn />
+                    </>
                 )}
-
-                <p className="mt-10 text-center text-sm text-shrwd-subtext">
-                    Already have a key?{" "}
-                    <Link href="/" className="text-shrwd-text underline underline-offset-2">Sign in</Link>
-                </p>
             </div>
         </main>
     );

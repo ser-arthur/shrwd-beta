@@ -3,7 +3,7 @@
   that tells the owner. Nothing is stored here. The owner's inbox is the list.
 */
 
-export const KEEP_MONTHS = 6;
+export const KEEP_MONTHS = 3;
 
 const LIMITS = { name: 60, email: 254, reason: 500 };
 
@@ -11,15 +11,14 @@ export type Phone = "android" | "iphone";
 export type BetaRequest = { name: string; email: string; phone: Phone; reason: string };
 export type Errors = Partial<Record<keyof BetaRequest, string>>;
 
-export type Owner = { name: string; email: string; apiKey: string };
+export type Owner = { email: string; apiKey: string };
 
-/* Requests stay closed until every setting is there, so nobody can send their
-   details to nowhere or see a privacy note without a name on it. */
+/* Requests stay closed until both settings are there, so nobody can send their
+   details to nowhere. */
 export function betaOwner(): Owner | null {
-    const name = process.env.BETA_OWNER_NAME;
     const email = process.env.BETA_OWNER_EMAIL;
     const apiKey = process.env.RESEND_API_KEY;
-    return name && email && apiKey ? { name, email, apiKey } : null;
+    return email && apiKey ? { email, apiKey } : null;
 }
 
 export function readRequest(form: FormData): { values: BetaRequest; errors: Errors } {
