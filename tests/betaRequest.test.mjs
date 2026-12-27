@@ -29,13 +29,27 @@ test("the email goes to the owner, and a reply goes to the person", () => {
     const email = requestEmail(good, owner, new Date("2026-12-27T12:00:00Z"));
     assert.equal(email.to, owner.email);
     assert.equal(email.reply_to, good.email);
-    assert.match(email.text, /Name: Ama\nEmail: ama@example\.com\nWhy: Two countries/);
-    assert.match(email.text, /2027-03-27/);
+    assert.equal(email.subject, "Beta request: Ama");
+    assert.equal(email.text, [
+        "Name\nAma",
+        "Email\nama@example.com",
+        "What they'd use it for\nTwo countries",
+        "Reply to answer them. Delete by 27 March 2027.",
+    ].join("\n\n"));
+    for (const value of ["Ama", "ama@example.com", "Two countries", "27 March 2027"]) assert.ok(email.html.includes(value), value);
 });
 
 test("a name cannot add a line to the subject", () => {
     const { values } = read({ name: "Ama\r\nBcc: someone" });
-    assert.equal(requestEmail(values, owner, new Date()).subject, "Shrwd beta request: Ama Bcc: someone");
+    assert.equal(requestEmail(values, owner, new Date()).subject, "Beta request: Ama Bcc: someone");
+});
+
+test("typed html is shown as text, and an empty reason is left out", () => {
+    const { values } = read({ name: '<img src="x">', reason: "" });
+    const { html } = requestEmail(values, owner, new Date());
+    assert.ok(!html.includes("<img"));
+    assert.ok(html.includes("&#60;img"));
+    assert.ok(!html.includes("use it for"));
 });
 
 test("requests stay closed until both settings are there", () => {
