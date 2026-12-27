@@ -25,22 +25,15 @@ This repository contains the web distribution layer. The native mobile applicati
 * Styling: Tailwind CSS v4
 * Hosting: Vercel, with release binaries on GitHub Releases
 
-**Access control**
-* Edge middleware gates every route except the sign-in and request pages, so access is checked before server rendering.
-* Sessions are httpOnly cookies carrying an HMAC signature, verified on every request, so the access level cannot be altered client-side.
-* Passcode attempts are rate limited and compared in constant time.
-* The feedback endpoint requires a session and caps payload size.
+**Access**
+* Every page needs a key except sign-in and beta requests.
 
 ## Beta requests
 
-`/join` is a public page where anyone can ask to join. Each request is emailed to the owner through [Resend](https://resend.com), and a reply goes straight to the person who asked. Nothing is stored on the site.
+Anyone can ask to join at `/join`. Requests open once these are set:
 
-The page says requests aren't open until both settings are there:
-
-* `BETA_OWNER_EMAIL`: where requests go, also shown on the page. It must be the email of the Resend account.
-* `RESEND_API_KEY`: a key that can only send.
-
-Redeploy after changing them.
+* `BETA_OWNER_EMAIL`: where requests go
+* `RESEND_API_KEY`: sends the email
 
 ## About the mobile app
 

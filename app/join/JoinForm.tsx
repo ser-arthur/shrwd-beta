@@ -14,14 +14,14 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     return message ? <p id={id} className="text-sm text-red-400">{message}</p> : null;
 }
 
-/* `intro` and `details` stand above and below the form, and go once it is sent */
+/* intro and details are hidden once the request is sent */
 export default function JoinForm({ intro, details }: { intro: ReactNode; details: ReactNode }) {
     const [state, submit, sending] = useActionState<JoinState, FormData>(requestAccess, { sent: false });
     const form = useRef<HTMLFormElement>(null);
     const thanks = useRef<HTMLHeadingElement>(null);
     const { values, errors } = state;
 
-    /* take keyboard and screen reader users to what changed */
+    /* move focus to the result or first error */
     useEffect(() => {
         if (state.sent) thanks.current?.focus();
         else form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [role="alert"]')?.focus();
@@ -75,7 +75,7 @@ export default function JoinForm({ intro, details }: { intro: ReactNode; details
                         <FieldError id="reason-error" message={errors?.reason} />
                     </div>
 
-                    {/* hidden from people, to catch bots */}
+                    {/* spam check */}
                     <div className="hidden" aria-hidden>
                         <input name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
                     </div>

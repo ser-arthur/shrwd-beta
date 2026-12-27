@@ -1,7 +1,4 @@
-/*
-  A request to join the beta: checking what was typed, and writing the email
-  that tells the owner. Nothing is stored here. The owner's inbox is the list.
-*/
+/* checks a beta request and writes the email for it */
 
 export const KEEP_MONTHS = 3;
 
@@ -12,8 +9,7 @@ export type Errors = Partial<Record<keyof BetaRequest, string>>;
 
 export type Owner = { email: string; apiKey: string };
 
-/* Requests stay closed until both settings are there, so nobody can send their
-   details to nowhere. */
+/* returns null until requests are set up */
 export function betaOwner(): Owner | null {
     const email = process.env.BETA_OWNER_EMAIL;
     const apiKey = process.env.RESEND_API_KEY;
@@ -45,8 +41,6 @@ export function requestEmail(request: BetaRequest, owner: Owner, today: Date) {
     deleteBy.setUTCMonth(deleteBy.getUTCMonth() + KEEP_MONTHS);
 
     return {
-        /* Resend's shared address, which needs no domain but can only write to
-           the email of the Resend account itself */
         from: "Shrwd beta <onboarding@resend.dev>",
         to: owner.email,
         reply_to: request.email,

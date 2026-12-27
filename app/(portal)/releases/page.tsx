@@ -43,7 +43,7 @@ export default function ReleasesPage() {
     return (
         <div className="min-h-screen bg-shrwd-bg text-shrwd-text flex flex-col items-center">
 
-            {/* Top navigation */}
+            {/* top navigation */}
             <header className="sticky top-0 z-50 w-full bg-shrwd-bg/80 backdrop-blur-md border-b border-shrwd-border/50 flex justify-center">
                 <div className="w-full max-w-2xl px-6 py-4 sm:py-5 flex justify-between items-center">
                     <Link
@@ -60,7 +60,7 @@ export default function ReleasesPage() {
                 </div>
             </header>
 
-            {/* Main content */}
+            {/* main content */}
             <main className="w-full max-w-2xl px-6 pb-24 flex flex-col mt-6 sm:mt-12 opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
 
                 <div className="mb-12">
@@ -72,16 +72,16 @@ export default function ReleasesPage() {
                     </p>
                 </div>
 
-                {/* Release timeline */}
+                {/* release timeline */}
                 <div className="relative border-l border-shrwd-border ml-3 sm:ml-4 space-y-12 pb-8">
 
                     {RELEASES.map((release, index) => (
                         <div key={release.version} className="relative pl-8 sm:pl-10 animate-fade-in-up" style={{ animationDelay: `${(index + 2) * 100}ms` }}>
 
-                            {/* Timeline Node */}
+                            {/* timeline node */}
                             <div className={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${release.isLatest ? 'bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)]' : 'bg-shrwd-border'}`}></div>
 
-                            {/* Version Header */}
+                            {/* version header */}
                             <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-6">
                                 <h2 className="text-xl font-bold tracking-tight text-white">{release.version}</h2>
                                 <div className="flex items-center gap-3">
@@ -94,10 +94,10 @@ export default function ReleasesPage() {
                                 </div>
                             </div>
 
-                            {/* Changes Card */}
+                            {/* changes card */}
                             <div className="bg-shrwd-card border border-shrwd-border rounded-2xl p-6 shadow-xl flex flex-col gap-6">
 
-                                {/* Added Section */}
+                                {/* added section */}
                                 {release.changes.added && release.changes.added.length > 0 && (
                                     <div>
                                         <div className="flex items-center gap-2 mb-3">
@@ -117,7 +117,7 @@ export default function ReleasesPage() {
                                     </div>
                                 )}
 
-                                {/* Removed Section */}
+                                {/* removed section */}
                                 {release.changes.removed && release.changes.removed.length > 0 && (
                                     <div>
                                         <div className="flex items-center gap-2 mb-3">
@@ -137,7 +137,7 @@ export default function ReleasesPage() {
                                     </div>
                                 )}
 
-                                {/* Fixed Section */}
+                                {/* fixed section */}
                                 {release.changes.fixed && release.changes.fixed.length > 0 && (
                                     <div>
                                         <div className="flex items-center gap-2 mb-3">

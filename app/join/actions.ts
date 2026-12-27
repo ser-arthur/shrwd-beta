@@ -14,7 +14,7 @@ export type JoinState = {
 export async function requestAccess(_previous: JoinState, form: FormData): Promise<JoinState> {
     const { values, errors } = readRequest(form);
 
-    /* people never see this field, so only a bot fills it in */
+    /* spam check */
     if (form.get("website")) return { sent: true, values };
     if (Object.keys(errors).length > 0) return { sent: false, values, errors };
 

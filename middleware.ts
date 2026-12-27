@@ -2,12 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { readSession } from './lib/session';
 
-/*
-  Route protection.
-
-  Everything is gated except the paths named below, so a page added later is
-  protected by default rather than needing to be remembered.
-*/
+/* pages open to everyone; the rest need a session */
 
 const PUBLIC_PATHS = new Set(['/', '/join']);
 
@@ -28,7 +23,7 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL('/dashboard', request.url));
     }
 
-    /* clear an unverifiable cookie, so a tampered value cannot cause a redirect loop */
+    /* clear an invalid cookie */
     const response = NextResponse.next();
     if (!hasAccess && request.cookies.has('shrwd_beta_access')) {
         response.cookies.set('shrwd_beta_access', '', { maxAge: 0, path: '/' });
@@ -37,7 +32,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-    /* API routes verify sessions themselves, and /api/auth must stay reachable
-       for sign-in to work */
+    /* api routes check access themselves */
     matcher: ['/((?!api|_next/static|_next/image|.*\\..*).*)'],
 };
